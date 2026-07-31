@@ -1,0 +1,5 @@
+/* Centralized CSS Imports */
+@import url('variables.css');
+@import url('app.css');
+@import url('dashboard.css');
+@import url('components.css');
