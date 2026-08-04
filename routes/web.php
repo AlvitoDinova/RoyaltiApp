@@ -4,10 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ComposerController;
 use App\Http\Controllers\SongAssetController;
+use App\Http\Controllers\ContractController;
+use App\Http\Controllers\InvoiceController;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - Royalti App (Sprint 3 Asset Lagu Module)
+| Web Routes - Royalti App
 |--------------------------------------------------------------------------
 */
 
@@ -26,21 +28,23 @@ Route::post('/assets/{id}/restore',   [SongAssetController::class, 'restore'])->
 Route::delete('/assets/{id}/force',   [SongAssetController::class, 'forceDelete'])->name('assets.force-delete');
 Route::resource('assets', SongAssetController::class);
 
-Route::get('/contracts', function () {
-    return view('placeholder', [
-        'title'  => 'Kontrak',
-        'icon'   => 'bi-file-earmark-text',
-        'sprint' => 'Sprint 4 (Contract Module)',
-    ]);
-})->name('contracts.index');
+// Sprint 4, 4.1 & 4.2: Contract Management Module Routes
+Route::get('/contracts/trash',         [ContractController::class, 'trash'])->name('contracts.trash');
+Route::post('/contracts/{id}/restore', [ContractController::class, 'restore'])->name('contracts.restore');
+Route::delete('/contracts/{id}/force', [ContractController::class, 'forceDelete'])->name('contracts.force-delete');
+Route::get('/contracts/assets-by-composer/{composerId}', [ContractController::class, 'getAssetsByComposer'])->name('contracts.assets-by-composer');
+Route::get('/contracts/export-pdf',   [ContractController::class, 'exportPdf'])->name('contracts.export-pdf');
+Route::get('/contracts/{id}/pdf',      [ContractController::class, 'downloadSinglePdf'])->name('contracts.single-pdf');
+Route::resource('contracts', ContractController::class);
 
-Route::get('/invoices', function () {
-    return view('placeholder', [
-        'title'  => 'Invoice',
-        'icon'   => 'bi-receipt',
-        'sprint' => 'Sprint 5 (Invoice Module)',
-    ]);
-})->name('invoices.index');
+// Sprint 5: Invoice Management Module Routes
+Route::get('/invoices/trash',                              [InvoiceController::class, 'trash'])->name('invoices.trash');
+Route::post('/invoices/{id}/restore',                      [InvoiceController::class, 'restore'])->name('invoices.restore');
+Route::delete('/invoices/{id}/force',                      [InvoiceController::class, 'forceDelete'])->name('invoices.force-delete');
+Route::get('/invoices/contracts-by-composer/{composerId}', [InvoiceController::class, 'getContractsByComposer'])->name('invoices.contracts-by-composer');
+Route::get('/invoices/export-pdf',                         [InvoiceController::class, 'exportPdf'])->name('invoices.export-pdf');
+Route::get('/invoices/{id}/pdf',                           [InvoiceController::class, 'downloadSinglePdf'])->name('invoices.single-pdf');
+Route::resource('invoices', InvoiceController::class);
 
 Route::get('/royalties', function () {
     return view('placeholder', [
