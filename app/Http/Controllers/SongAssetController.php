@@ -6,6 +6,7 @@ use App\Http\Requests\StoreSongAssetRequest;
 use App\Http\Requests\UpdateSongAssetRequest;
 use App\Models\Composer;
 use App\Models\SongAsset;
+use App\Models\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -62,7 +63,8 @@ class SongAssetController extends Controller
         $validated['created_by'] = 'Admin';
         $validated['updated_by'] = 'Admin';
 
-        SongAsset::create($validated);
+        $asset = SongAsset::create($validated);
+        ActivityLog::record('Asset', 'Create', "Menambahkan asset lagu baru: {$asset->title} ({$asset->asset_code})");
 
         return redirect()->route('assets.index')
             ->with('toast', [
@@ -101,6 +103,7 @@ class SongAssetController extends Controller
         $validated['updated_by'] = 'Admin';
 
         $asset->update($validated);
+        ActivityLog::record('Asset', 'Update', "Memperbarui data asset lagu: {$asset->title}");
 
         return redirect()->route('assets.index')
             ->with('toast', [
@@ -115,7 +118,9 @@ class SongAssetController extends Controller
      */
     public function destroy(SongAsset $asset): RedirectResponse
     {
+        $title = $asset->title;
         $asset->delete();
+        ActivityLog::record('Asset', 'Delete', "Menghapus (soft delete) asset lagu: {$title}");
 
         return redirect()->route('assets.index')
             ->with('toast', [
@@ -145,6 +150,7 @@ class SongAssetController extends Controller
     {
         $asset = SongAsset::onlyTrashed()->findOrFail($id);
         $asset->restore();
+        ActivityLog::record('Asset', 'Restore', "Memulihkan asset lagu: {$asset->title}");
 
         return redirect()->route('assets.trash')
             ->with('toast', [
@@ -160,7 +166,9 @@ class SongAssetController extends Controller
     public function forceDelete(int $id): RedirectResponse
     {
         $asset = SongAsset::onlyTrashed()->findOrFail($id);
+        $title = $asset->title;
         $asset->forceDelete();
+        ActivityLog::record('Asset', 'Delete', "Menghapus permanen asset lagu: {$title}");
 
         return redirect()->route('assets.trash')
             ->with('toast', [

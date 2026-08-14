@@ -78,6 +78,11 @@
                         <i class="bi bi-cash-stack"></i>
                         <span>Royalti</span>
                     </a>
+                <li class="nav-item">
+                    <a href="{{ route('activity-logs.index') }}" class="nav-link {{ active_sidebar('activity-logs*') }}">
+                        <i class="bi bi-clock-history"></i>
+                        <span>Activity Log</span>
+                    </a>
                 </li>
                 <li class="nav-item">
                     <a href="{{ url('/calculator') }}" class="nav-link {{ active_sidebar('calculator*') }}">

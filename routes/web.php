@@ -6,6 +6,10 @@ use App\Http\Controllers\ComposerController;
 use App\Http\Controllers\SongAssetController;
 use App\Http\Controllers\ContractController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\RoyaltyController;
+use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\RoyaltyCalculatorController;
+use App\Http\Controllers\ReportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,26 +50,31 @@ Route::get('/invoices/export-pdf',                         [InvoiceController::c
 Route::get('/invoices/{id}/pdf',                           [InvoiceController::class, 'downloadSinglePdf'])->name('invoices.single-pdf');
 Route::resource('invoices', InvoiceController::class);
 
-Route::get('/royalties', function () {
-    return view('placeholder', [
-        'title'  => 'Royalti',
-        'icon'   => 'bi-cash-stack',
-        'sprint' => 'Sprint 6 (Royalty Module)',
-    ]);
-})->name('royalties.index');
+// Sprint 6: Royalty Management Module Routes
+Route::get('/royalties/trash',                                [RoyaltyController::class, 'trash'])->name('royalties.trash');
+Route::post('/royalties/{id}/restore',                        [RoyaltyController::class, 'restore'])->name('royalties.restore');
+Route::delete('/royalties/{id}/force',                        [RoyaltyController::class, 'forceDelete'])->name('royalties.force-delete');
+Route::get('/royalties/assets-by-composer/{composerId}',      [RoyaltyController::class, 'getAssetsByComposer'])->name('royalties.assets-by-composer');
+Route::get('/royalties/contracts-by-composer/{composerId}',   [RoyaltyController::class, 'getContractsByComposer'])->name('royalties.contracts-by-composer');
+Route::get('/royalties/invoices-by-composer/{composerId}',    [RoyaltyController::class, 'getInvoicesByComposer'])->name('royalties.invoices-by-composer');
+Route::get('/royalties/export-pdf',                           [RoyaltyController::class, 'exportPdf'])->name('royalties.export-pdf');
+Route::get('/royalties/{id}/pdf',                             [RoyaltyController::class, 'downloadSinglePdf'])->name('royalties.single-pdf');
+Route::resource('royalties', RoyaltyController::class);
 
-Route::get('/calculator', function () {
-    return view('placeholder', [
-        'title'  => 'Royalty Calculator',
-        'icon'   => 'bi-calculator',
-        'sprint' => 'Sprint 8 (Royalty Calculator)',
-    ]);
-})->name('calculator.index');
+// Sprint 8: System Monitoring & Activity Log Routes
+Route::resource('activity-logs', ActivityLogController::class)->only(['index', 'show']);
+Route::post('/notifications/mark-read', function () {
+    session(['notifications_read' => true]);
+    return response()->json(['success' => true]);
+})->name('notifications.mark-read');
 
-Route::get('/reports', function () {
-    return view('placeholder', [
-        'title'  => 'Laporan',
-        'icon'   => 'bi-file-earmark-bar-graph',
-        'sprint' => 'Sprint 8 (Reporting System)',
-    ]);
-})->name('reports.index');
+// Sprint 9: Royalty Calculator Module Routes
+Route::get('/calculator',                                  [RoyaltyCalculatorController::class, 'index'])->name('calculator.index');
+Route::post('/calculator',                                 [RoyaltyCalculatorController::class, 'store'])->name('calculator.store');
+Route::post('/calculator/{id}/save-as-royalty',            [RoyaltyCalculatorController::class, 'saveAsRoyalty'])->name('calculator.save-as-royalty');
+Route::get('/calculator/{id}/export-pdf',                  [RoyaltyCalculatorController::class, 'exportPdf'])->name('calculator.export-pdf');
+Route::delete('/calculator/{id}',                          [RoyaltyCalculatorController::class, 'destroy'])->name('calculator.destroy');
+
+// Sprint 10: Executive Reporting Center Routes
+Route::get('/reports',            [ReportController::class, 'index'])->name('reports.index');
+Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.export-pdf');

@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateInvoiceRequest;
 use App\Models\Composer;
 use App\Models\Contract;
 use App\Models\Invoice;
+use App\Models\ActivityLog;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -73,7 +74,8 @@ class InvoiceController extends Controller
         $pph    = (float) ($validated['pph'] ?? 0);
         $validated['grand_total'] = max(0, $amount + $ppn - $pph);
 
-        Invoice::create($validated);
+        $invoice = Invoice::create($validated);
+        ActivityLog::record('Invoice', 'Create', "Menambahkan invoice baru: {$invoice->invoice_number}");
 
         return redirect()->route('invoices.index')
             ->with('toast', [
@@ -122,6 +124,7 @@ class InvoiceController extends Controller
         $validated['grand_total'] = max(0, $amount + $ppn - $pph);
 
         $invoice->update($validated);
+        ActivityLog::record('Invoice', 'Update', "Memperbarui data invoice: {$invoice->invoice_number}");
 
         return redirect()->route('invoices.show', $invoice->id)
             ->with('toast', [
@@ -136,7 +139,9 @@ class InvoiceController extends Controller
      */
     public function destroy(Invoice $invoice): RedirectResponse
     {
+        $num = $invoice->invoice_number;
         $invoice->delete();
+        ActivityLog::record('Invoice', 'Delete', "Menghapus (soft delete) invoice: {$num}");
 
         return redirect()->route('invoices.index')
             ->with('toast', [
@@ -166,6 +171,7 @@ class InvoiceController extends Controller
     {
         $invoice = Invoice::onlyTrashed()->findOrFail($id);
         $invoice->restore();
+        ActivityLog::record('Invoice', 'Restore', "Memulihkan invoice: {$invoice->invoice_number}");
 
         return redirect()->route('invoices.trash')
             ->with('toast', [
@@ -181,7 +187,9 @@ class InvoiceController extends Controller
     public function forceDelete(int $id): RedirectResponse
     {
         $invoice = Invoice::onlyTrashed()->findOrFail($id);
+        $num = $invoice->invoice_number;
         $invoice->forceDelete();
+        ActivityLog::record('Invoice', 'Delete', "Menghapus permanen invoice: {$num}");
 
         return redirect()->route('invoices.trash')
             ->with('toast', [
@@ -238,6 +246,8 @@ class InvoiceController extends Controller
 
         $dispositionType = ($request->input('download') === '1' || $request->input('action') === 'download') ? 'attachment' : 'inline';
 
+        ActivityLog::record('Invoice', 'Export PDF', "Export laporan PDF seluruh invoice ({$invoices->count()} record)");
+
         return response($output, 200, [
             'Content-Type'        => 'application/pdf',
             'Content-Disposition' => $dispositionType . '; filename="' . $filename . '"; filename*=UTF-8\'\'' . rawurlencode($filename),
@@ -264,6 +274,8 @@ class InvoiceController extends Controller
         $output   = $pdf->output();
 
         $dispositionType = ($request->input('download') === '1' || $request->input('action') === 'download') ? 'attachment' : 'inline';
+
+        ActivityLog::record('Invoice', 'Download PDF', "Download PDF individual invoice: {$invoice->invoice_number}");
 
         return response($output, 200, [
             'Content-Type'        => 'application/pdf',

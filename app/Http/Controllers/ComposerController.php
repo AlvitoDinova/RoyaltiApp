@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreComposerRequest;
 use App\Http\Requests\UpdateComposerRequest;
 use App\Models\Composer;
+use App\Models\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -62,7 +63,8 @@ class ComposerController extends Controller
             $validated['photo'] = $request->file('photo')->store('composers', 'public');
         }
 
-        Composer::create($validated);
+        $composer = Composer::create($validated);
+        ActivityLog::record('Composer', 'Create', "Menambahkan composer baru: {$composer->full_name}");
 
         return redirect()->route('composers.index')
             ->with('toast', [
@@ -105,6 +107,7 @@ class ComposerController extends Controller
         }
 
         $composer->update($validated);
+        ActivityLog::record('Composer', 'Update', "Memperbarui data composer: {$composer->full_name}");
 
         return redirect()->route('composers.index')
             ->with('toast', [
@@ -119,7 +122,9 @@ class ComposerController extends Controller
      */
     public function destroy(Composer $composer): RedirectResponse
     {
+        $name = $composer->full_name;
         $composer->delete();
+        ActivityLog::record('Composer', 'Delete', "Menghapus (soft delete) composer: {$name}");
 
         return redirect()->route('composers.index')
             ->with('toast', [
@@ -148,6 +153,7 @@ class ComposerController extends Controller
     {
         $composer = Composer::onlyTrashed()->findOrFail($id);
         $composer->restore();
+        ActivityLog::record('Composer', 'Restore', "Memulihkan composer: {$composer->full_name}");
 
         return redirect()->route('composers.trash')
             ->with('toast', [

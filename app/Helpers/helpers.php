@@ -89,7 +89,8 @@ if (!function_exists('status_badge_class')) {
 
         return match ($status) {
             'paid', 'active', 'processed', 'selesai', 'lunas' => 'badge-status-active',
-            'pending', 'unpaid', 'terunda', 'menunggu'        => 'badge-status-pending',
+            'pending', 'unpaid', 'terunda', 'menunggu',
+            'waiting approval'                                 => 'badge-status-pending',
             'draft', 'expired', 'cancelled', 'batal'           => 'badge-status-draft',
             default                                            => 'badge-status-draft',
         };

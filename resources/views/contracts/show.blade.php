@@ -170,24 +170,32 @@
             </div>
             @endif
 
-            {{-- Record Meta --}}
+            {{-- Record Meta / Audit Trail --}}
             <div class="card-custom">
                 <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
-                    <i class="bi bi-clock-history me-2" style="color:#1E4D3D;"></i> Riwayat Record
+                    <i class="bi bi-clock-history me-2" style="color:#1E4D3D;"></i> Audit Trail &amp; Riwayat
                 </h6>
                 <table class="table table-sm table-borderless mb-0" style="font-size:0.82rem;">
                     <tr>
-                        <td class="text-muted pe-2">Dibuat</td>
-                        <td>{{ format_indonesian_date($contract->created_at, 'd M Y H:i') }}</td>
+                        <td class="text-muted pe-2">Created At</td>
+                        <td class="fw-semibold text-dark">{{ format_indonesian_date($contract->created_at, 'd M Y H:i') }}</td>
                     </tr>
                     <tr>
-                        <td class="text-muted">Diperbarui</td>
-                        <td>{{ format_indonesian_date($contract->updated_at, 'd M Y H:i') }}</td>
+                        <td class="text-muted pe-2">Created By</td>
+                        <td><i class="bi bi-person-check me-1"></i>{{ $contract->created_by ?? 'Admin' }}</td>
                     </tr>
-                    @if($contract->created_by)
                     <tr>
-                        <td class="text-muted">Oleh</td>
-                        <td>{{ $contract->created_by }}</td>
+                        <td class="text-muted pe-2">Updated At</td>
+                        <td class="fw-semibold text-dark">{{ format_indonesian_date($contract->updated_at, 'd M Y H:i') }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted pe-2">Updated By</td>
+                        <td><i class="bi bi-person-gear me-1"></i>{{ $contract->updated_by ?? 'Admin' }}</td>
+                    </tr>
+                    @if($contract->deleted_at)
+                    <tr>
+                        <td class="text-danger pe-2">Deleted At</td>
+                        <td class="fw-bold text-danger">{{ format_indonesian_date($contract->deleted_at, 'd M Y H:i') }}</td>
                     </tr>
                     @endif
                 </table>

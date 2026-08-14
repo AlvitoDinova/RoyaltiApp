@@ -123,6 +123,37 @@
                 </h6>
                 <p class="text-secondary mb-0">{{ $composer->notes ?? 'Tidak ada catatan tambahan untuk composer ini.' }}</p>
             </div>
+
+            <!-- Audit Trail & Timeline Card -->
+            <div class="card-custom mb-4">
+                <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
+                    <i class="bi bi-clock-history text-success me-2" style="color: #1E4D3D !important;"></i> Audit Trail &amp; Timeline
+                </h6>
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6 col-md-3">
+                        <small class="text-muted d-block mb-1">Created At (Dibuat)</small>
+                        <span class="fw-semibold text-dark small">{{ format_indonesian_date($composer->created_at, 'd F Y H:i') }}</span>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3">
+                        <small class="text-muted d-block mb-1">Created By</small>
+                        <span class="fw-semibold text-dark small"><i class="bi bi-person-check me-1"></i>{{ $composer->created_by ?? 'Admin' }}</span>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3">
+                        <small class="text-muted d-block mb-1">Updated At (Diperbarui)</small>
+                        <span class="fw-semibold text-dark small">{{ format_indonesian_date($composer->updated_at, 'd F Y H:i') }}</span>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3">
+                        <small class="text-muted d-block mb-1">Updated By</small>
+                        <span class="fw-semibold text-dark small"><i class="bi bi-person-gear me-1"></i>{{ $composer->updated_by ?? 'Admin' }}</span>
+                    </div>
+                    @if($composer->deleted_at)
+                        <div class="col-12 border-top pt-2">
+                            <small class="text-danger d-block mb-1">Deleted At (Soft Delete)</small>
+                            <span class="fw-bold text-danger small"><i class="bi bi-trash3 me-1"></i>{{ format_indonesian_date($composer->deleted_at, 'd F Y H:i') }}</span>
+                        </div>
+                    @endif
+                </div>
+            </div>
         </div>
     </div>
 </div>

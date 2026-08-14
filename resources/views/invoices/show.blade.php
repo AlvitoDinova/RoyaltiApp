@@ -180,26 +180,36 @@
         {{-- Right Column: Timeline & Side Actions --}}
         <div class="col-12 col-lg-4">
 
-            {{-- Timeline Card --}}
+            {{-- Timeline & Audit Trail Card --}}
             <div class="card-custom mb-4">
                 <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">
-                    <i class="bi bi-clock-history me-2" style="color:#1E4D3D;"></i> Timeline &amp; Riwayat
+                    <i class="bi bi-clock-history me-2" style="color:#1E4D3D;"></i> Audit Trail &amp; Timeline
                 </h6>
                 <div class="position-relative ps-3 border-start border-2 border-success">
                     <div class="mb-3">
-                        <small class="text-muted d-block">Tanggal Dibuat</small>
+                        <small class="text-muted d-block">Created At (Dibuat)</small>
                         <span class="fw-semibold text-dark small">{{ format_indonesian_date($invoice->created_at, 'd F Y H:i') }}</span>
+                        <small class="text-muted d-block" style="font-size:0.75rem;"><i class="bi bi-person-check me-1"></i>Oleh: {{ $invoice->created_by ?? 'Admin' }}</small>
                     </div>
                     <div class="mb-3">
-                        <small class="text-muted d-block">Terakhir Diperbarui</small>
+                        <small class="text-muted d-block">Updated At (Diperbarui)</small>
                         <span class="fw-semibold text-dark small">{{ format_indonesian_date($invoice->updated_at, 'd F Y H:i') }}</span>
+                        <small class="text-muted d-block" style="font-size:0.75rem;"><i class="bi bi-person-gear me-1"></i>Oleh: {{ $invoice->updated_by ?? 'Admin' }}</small>
                     </div>
-                    <div class="mb-0">
+                    <div class="mb-3">
                         <small class="text-muted d-block">Batas Jatuh Tempo</small>
                         <span class="fw-bold small {{ $isOverdue ? 'text-danger' : 'text-dark' }}">
                             {{ format_indonesian_date($invoice->due_date, 'd F Y') }}
                         </span>
                     </div>
+                    @if($invoice->deleted_at)
+                    <div class="mb-0">
+                        <small class="text-danger d-block">Deleted At (Soft Delete)</small>
+                        <span class="fw-bold small text-danger">
+                            {{ format_indonesian_date($invoice->deleted_at, 'd F Y H:i') }}
+                        </span>
+                    </div>
+                    @endif
                 </div>
             </div>
 

@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateContractRequest;
 use App\Models\Composer;
 use App\Models\Contract;
 use App\Models\SongAsset;
+use App\Models\ActivityLog;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -75,7 +76,8 @@ class ContractController extends Controller
         $validated['created_by'] = 'Admin';
         $validated['updated_by'] = 'Admin';
 
-        Contract::create($validated);
+        $contract = Contract::create($validated);
+        ActivityLog::record('Contract', 'Create', "Menambahkan kontrak baru: {$contract->contract_number}");
 
         return redirect()->route('contracts.index')
             ->with('toast', [
@@ -123,6 +125,7 @@ class ContractController extends Controller
         $validated['updated_by'] = 'Admin';
 
         $contract->update($validated);
+        ActivityLog::record('Contract', 'Update', "Memperbarui data kontrak: {$contract->contract_number}");
 
         return redirect()->route('contracts.show', $contract->id)
             ->with('toast', [
@@ -137,7 +140,9 @@ class ContractController extends Controller
      */
     public function destroy(Contract $contract): RedirectResponse
     {
+        $number = $contract->contract_number;
         $contract->delete();
+        ActivityLog::record('Contract', 'Delete', "Menghapus (soft delete) kontrak: {$number}");
 
         return redirect()->route('contracts.index')
             ->with('toast', [
@@ -167,6 +172,7 @@ class ContractController extends Controller
     {
         $contract = Contract::onlyTrashed()->findOrFail($id);
         $contract->restore();
+        ActivityLog::record('Contract', 'Restore', "Memulihkan kontrak: {$contract->contract_number}");
 
         return redirect()->route('contracts.trash')
             ->with('toast', [
@@ -182,7 +188,9 @@ class ContractController extends Controller
     public function forceDelete(int $id): RedirectResponse
     {
         $contract = Contract::onlyTrashed()->findOrFail($id);
+        $number = $contract->contract_number;
         $contract->forceDelete();
+        ActivityLog::record('Contract', 'Delete', "Menghapus permanen kontrak: {$number}");
 
         return redirect()->route('contracts.trash')
             ->with('toast', [
@@ -267,6 +275,8 @@ class ContractController extends Controller
 
         $dispositionType = ($request->input('download') === '1' || $request->input('action') === 'download') ? 'attachment' : 'inline';
 
+        ActivityLog::record('Contract', 'Export PDF', "Export laporan PDF seluruh data kontrak ({$contracts->count()} record)");
+
         return response($output, 200, [
             'Content-Type'        => 'application/pdf',
             'Content-Disposition' => $dispositionType . '; filename="' . $filename . '"; filename*=UTF-8\'\'' . rawurlencode($filename),
@@ -287,12 +297,13 @@ class ContractController extends Controller
         $pdf = Pdf::loadView('contracts.single_pdf', compact('contract'))
             ->setPaper('a4', 'portrait');
 
-        // Export Individual Contract Filename: Contract-CTR-2026-001.pdf
         $cleanNumber = str_replace(['/', '\\', ' '], '-', $contract->contract_number);
         $filename = 'Contract-' . $cleanNumber . '.pdf';
         $output   = $pdf->output();
 
         $dispositionType = ($request->input('download') === '1' || $request->input('action') === 'download') ? 'attachment' : 'inline';
+
+        ActivityLog::record('Contract', 'Download PDF', "Download PDF individual kontrak: {$contract->contract_number}");
 
         return response($output, 200, [
             'Content-Type'        => 'application/pdf',
