@@ -44,17 +44,7 @@
                                     <span class="small fw-semibold">{{ format_rupiah($inv->grand_total) }}</span>
                                 </td>
                                 <td style="white-space:nowrap;">
-                                    @php
-                                        $stBadge = match($inv->status) {
-                                            'Paid'      => 'bg-success text-white',
-                                            'Unpaid'    => 'bg-warning text-dark',
-                                            'Cancelled' => 'bg-danger text-white',
-                                            default     => 'bg-secondary text-white',
-                                        };
-                                    @endphp
-                                    <span class="badge rounded-pill {{ $stBadge }} px-2 py-1 opacity-75" style="font-size:0.75rem;">
-                                        {{ $inv->status }}
-                                    </span>
+                                    <x-status-badge :status="$inv->status" />
                                 </td>
                                 <td style="white-space:nowrap;">
                                     <span class="small text-danger">

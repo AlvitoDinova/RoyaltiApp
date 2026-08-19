@@ -43,20 +43,9 @@
                                 <td class="text-end" style="white-space:nowrap;">
                                     <span class="small fw-semibold">{{ format_rupiah($r->royalty_amount) }}</span>
                                 </td>
-                                <td style="white-space:nowrap;">
-                                    @php
-                                        $stBadge = match($r->status) {
-                                            'Paid'             => 'bg-success text-white',
-                                            'Pending'          => 'bg-warning text-dark',
-                                            'Waiting Approval' => 'bg-info text-white',
-                                            'Cancelled'        => 'bg-danger text-white',
-                                            default            => 'bg-secondary text-white',
-                                        };
-                                    @endphp
-                                    <span class="badge rounded-pill {{ $stBadge }} px-2 py-1 opacity-75" style="font-size:0.75rem;">
-                                        {{ $r->status }}
-                                    </span>
-                                </td>
+                                 <td style="white-space:nowrap;">
+                                     <x-status-badge :status="$r->status" />
+                                 </td>
                                 <td style="white-space:nowrap;">
                                     <span class="small text-danger">
                                         <i class="bi bi-clock-history me-1"></i>

@@ -96,6 +96,14 @@
                         <span>Laporan</span>
                     </a>
                 </li>
+                @if(Auth::check() && Auth::user()->isAdmin())
+                <li class="nav-item">
+                    <a href="{{ route('users.index') }}" class="nav-link {{ active_sidebar('users*') }}">
+                        <i class="bi bi-people-fill"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                @endif
             </ul>
         </nav>
     </aside>
