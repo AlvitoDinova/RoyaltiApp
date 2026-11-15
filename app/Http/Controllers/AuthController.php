@@ -18,7 +18,9 @@ class AuthController extends Controller
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return Auth::user()->isAdmin()
+                ? redirect()->route('dashboard')
+                : redirect()->route('reports.index');
         }
 
         return view('auth.login');
@@ -54,7 +56,16 @@ class AuthController extends Controller
             $authUser = Auth::user();
             ActivityLog::record('Auth', 'Login', "User {$authUser->name} ({$authUser->role}) berhasil login");
 
-            return redirect()->intended(route('dashboard'))
+            $targetRoute = $authUser->isAdmin() ? route('dashboard') : route('reports.index');
+
+            if (!$authUser->isAdmin()) {
+                $intended = session()->get('url.intended');
+                if ($intended && !str_contains($intended, '/reports') && !str_contains($intended, '/calculator')) {
+                    session()->forget('url.intended');
+                }
+            }
+
+            return redirect()->intended($targetRoute)
                 ->with('toast', [
                     'title'   => 'Selamat Datang Kembali',
                     'message' => "Halo {$authUser->name}, Anda berhasil masuk sebagai " . strtoupper($authUser->role) . ".",

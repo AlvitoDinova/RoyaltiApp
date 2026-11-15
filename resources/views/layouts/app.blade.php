@@ -43,6 +43,7 @@
         </div>
         <nav class="sidebar-nav">
             <ul class="nav flex-column">
+                @if(Auth::check() && Auth::user()->isAdmin())
                 <li class="nav-item">
                     <a href="{{ url('/') }}" class="nav-link {{ active_sidebar(['/', 'dashboard*']) }}">
                         <i class="bi bi-grid-1x2"></i>
@@ -78,22 +79,24 @@
                         <i class="bi bi-cash-stack"></i>
                         <span>Royalti</span>
                     </a>
+                </li>
                 <li class="nav-item">
                     <a href="{{ route('activity-logs.index') }}" class="nav-link {{ active_sidebar('activity-logs*') }}">
                         <i class="bi bi-clock-history"></i>
                         <span>Activity Log</span>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="{{ url('/calculator') }}" class="nav-link {{ active_sidebar('calculator*') }}">
-                        <i class="bi bi-calculator"></i>
-                        <span>Royalty Calculator</span>
-                    </a>
-                </li>
+                @endif
                 <li class="nav-item">
                     <a href="{{ url('/reports') }}" class="nav-link {{ active_sidebar('reports*') }}">
                         <i class="bi bi-bar-chart-line"></i>
                         <span>Laporan</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url('/calculator') }}" class="nav-link {{ active_sidebar('calculator*') }}">
+                        <i class="bi bi-calculator"></i>
+                        <span>Royalty Calculator</span>
                     </a>
                 </li>
                 @if(Auth::check() && Auth::user()->isAdmin())
@@ -127,7 +130,9 @@
                 <x-search-box placeholder="Cari data..." name="global_search" class="d-none d-md-flex" />
 
                 <!-- Notification Dropdown Component -->
+                @if(Auth::check() && Auth::user()->isAdmin())
                 <x-notification-dropdown />
+                @endif
 
                 <!-- User Profile Dropdown Component -->
                 <x-profile-dropdown />

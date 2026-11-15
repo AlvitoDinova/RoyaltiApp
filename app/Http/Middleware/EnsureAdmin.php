@@ -19,7 +19,7 @@ class EnsureAdmin
         }
 
         if (!Auth::user()->isAdmin()) {
-            abort(403, 'Akses ditolak. Halaman Pengelolaan User hanya dapat diakses oleh Administrator.');
+            abort(403, 'Akses ditolak. Halaman ini hanya dapat diakses oleh Administrator.');
         }
 
         return $next($request);

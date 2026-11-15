@@ -13,6 +13,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class RoyaltyCalculatorController extends Controller
@@ -46,7 +47,7 @@ class RoyaltyCalculatorController extends Controller
     public function store(StoreRoyaltySimulationRequest $request): RedirectResponse
     {
         $validated = $request->validated();
-        $validated['created_by'] = 'Admin';
+        $validated['created_by'] = Auth::user()?->name ?? 'Admin';
 
         $sim = RoyaltySimulation::create($validated);
 
@@ -83,7 +84,16 @@ class RoyaltyCalculatorController extends Controller
 
         ActivityLog::record('Royalty', 'Create', "Konversi simulasi {$sim->simulation_number} menjadi royalti resmi {$royalty->royalty_number}");
 
-        return redirect()->route('royalties.show', $royalty->id)
+        if (Auth::user()?->isAdmin()) {
+            return redirect()->route('royalties.show', $royalty->id)
+                ->with('toast', [
+                    'title'   => 'Royalti Resmi Terbuat',
+                    'message' => "Simulasi {$sim->simulation_number} telah dikonversi menjadi Royalti {$royalty->royalty_number}.",
+                    'variant' => 'success',
+                ]);
+        }
+
+        return redirect()->route('calculator.index')
             ->with('toast', [
                 'title'   => 'Royalti Resmi Terbuat',
                 'message' => "Simulasi {$sim->simulation_number} telah dikonversi menjadi Royalti {$royalty->royalty_number}.",
