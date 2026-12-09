@@ -1,0 +1,155 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="p4LmoWflusNnBhkctUia">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;\n@startuml\ntitle Object Diagram - Royalty App\nleft to right direction\nskinparam objectAttributeIconSize 0\n\nobject \&quot;admin1 : Administrator\&quot; as admin1 {\n  username = \&quot;admin_label\&quot;\n  role = \&quot;Administrator\&quot;\n}\n\nobject \&quot;comp1 : Composer\&quot; as comp1 {\n  id = 1\n  nama = \&quot;Rina Pratama\&quot;\n  email = \&quot;rina@example.com\&quot;\n}\n\nobject \&quot;acc1 : Account\&quot; as acc1 {\n  id = 1\n  namaBank = \&quot;BCA\&quot;\n  noRekening = \&quot;1234567890\&quot;\n  atasNama = \&quot;Rina Pratama\&quot;\n}\n\nobject \&quot;ctr1 : Contract\&quot; as ctr1 {\n  id = 101\n  tanggalMulai = \&quot;2026-01-01\&quot;\n  tanggalBerakhir = \&quot;2026-12-31\&quot;\n  persentaseRoyalti = 50.0\n  status = \&quot;Aktif\&quot;\n}\n\nobject \&quot;lagu1 : AssetLagu\&quot; as lagu1 {\n  id = 11\n  judul = \&quot;Senja di Kota\&quot;\n  isrc = \&quot;IDABC2600001\&quot;\n  tanggalRilis = \&quot;2026-02-01\&quot;\n}\n\nobject \&quot;roy1 : Royalti\&quot; as roy1 {\n  id = 1\n  periode = \&quot;2026-Q3\&quot;\n  pendapatanKotor = 10000000\n  jumlahRoyalti = 5000000\n  statusValidasi = \&quot;Valid\&quot;\n  statusPerhitungan = \&quot;Tersimpan\&quot;\n}\n\nobject \&quot;pay1 : Payout\&quot; as pay1 {\n  id = 1\n  tanggalPencairan = \&quot;2026-10-15\&quot;\n  jumlah = 5000000\n  status = \&quot;Dicatat\&quot;\n}\n\nobject \&quot;inv1 : Invoice\&quot; as inv1 {\n  id = 1\n  nomorInvoice = \&quot;INV-2026-001\&quot;\n  tanggalTerbit = \&quot;2026-10-15\&quot;\n  total = 5000000\n}\n\nobject \&quot;log1 : AuditLog\&quot; as log1 {\n  id = 1\n  aksi = \&quot;Menghitung royalti\&quot;\n  waktu = \&quot;2026-10-15\&quot;\n}\n\nadmin1 -- log1 : mencatat\ncomp1 -- acc1 : memiliki\ncomp1 -- ctr1 : terikat\nctr1 -- lagu1 : mencakup\nlagu1 -- roy1 : dasar perhitungan\nroy1 -- pay1 : dicairkan melalui\npay1 -- inv1 : didokumentasikan\n\nnote bottom of roy1\n  Contoh perhitungan:\n  Rp10.000.000 x 50%\n  = Rp5.000.000\nend note\n\n@enduml\n&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="iJabsQXBWGm_Jpi4Hl-Z-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="admin1 : Administrator" plantUmlId="obj_0" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="admin1 : Administrator" id="iJabsQXBWGm_Jpi4Hl-Z-2">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="61.47" width="190.87589999999997" x="170.52754999999996" y="72.245" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="username = &quot;admin_label&quot;&#xa;role = &quot;Administrator&quot;" plantUmlId="oattr_1" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="username = &quot;admin_label&quot;&#xa;role = &quot;Administrator&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-3">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-2" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="40.980000000000004" width="190.87589999999997" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="comp1 : Composer" plantUmlId="obj_2" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="comp1 : Composer" id="iJabsQXBWGm_Jpi4Hl-Z-4">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="77.96" width="208.47159999999997" x="396.4034499999999" y="64" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 1&#xa;nama = &quot;Rina Pratama&quot;&#xa;email = &quot;rina@example.com&quot;" plantUmlId="oattr_3" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 1&#xa;nama = &quot;Rina Pratama&quot;&#xa;email = &quot;rina@example.com&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-5">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-4" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="57.47" width="208.47159999999997" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="acc1 : Account" plantUmlId="obj_4" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="acc1 : Account" id="iJabsQXBWGm_Jpi4Hl-Z-6">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="94.44999999999999" width="211.04849999999993" x="30" y="228.20499999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 1&#xa;namaBank = &quot;BCA&quot;&#xa;noRekening = &quot;1234567890&quot;&#xa;atasNama = &quot;Rina Pratama&quot;" plantUmlId="oattr_5" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 1&#xa;namaBank = &quot;BCA&quot;&#xa;noRekening = &quot;1234567890&quot;&#xa;atasNama = &quot;Rina Pratama&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-7">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-6" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="73.96" width="211.04849999999993" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="ctr1 : Contract" plantUmlId="obj_6" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="ctr1 : Contract" id="iJabsQXBWGm_Jpi4Hl-Z-8">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="110.93999999999998" width="236.3208999999999" x="276.04849999999993" y="219.95999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 101&#xa;tanggalMulai = &quot;2026-01-01&quot;&#xa;tanggalBerakhir = &quot;2026-12-31&quot;&#xa;persentaseRoyalti = 50.0&#xa;status = &quot;Aktif&quot;" plantUmlId="oattr_7" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 101&#xa;tanggalMulai = &quot;2026-01-01&quot;&#xa;tanggalBerakhir = &quot;2026-12-31&quot;&#xa;persentaseRoyalti = 50.0&#xa;status = &quot;Aktif&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-9">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-8" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="90.44999999999999" width="236.3208999999999" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="lagu1 : AssetLagu" plantUmlId="obj_8" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="lagu1 : AssetLagu" id="iJabsQXBWGm_Jpi4Hl-Z-10">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="94.44999999999999" width="208.4918999999999" x="283.45535" y="408.9" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 11&#xa;judul = &quot;Senja di Kota&quot;&#xa;isrc = &quot;IDABC2600001&quot;&#xa;tanggalRilis = &quot;2026-02-01&quot;" plantUmlId="oattr_9" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 11&#xa;judul = &quot;Senja di Kota&quot;&#xa;isrc = &quot;IDABC2600001&quot;&#xa;tanggalRilis = &quot;2026-02-01&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-11">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-10" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="73.96" width="208.4918999999999" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="roy1 : Royalti" plantUmlId="obj_10" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="roy1 : Royalti" id="iJabsQXBWGm_Jpi4Hl-Z-12">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="127.42999999999998" width="237.244" x="269.07929999999993" y="581.3499999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 1&#xa;periode = &quot;2026-Q3&quot;&#xa;pendapatanKotor = 10000000&#xa;jumlahRoyalti = 5000000&#xa;statusValidasi = &quot;Valid&quot;&#xa;statusPerhitungan = &quot;Tersimpan&quot;" plantUmlId="oattr_11" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 1&#xa;periode = &quot;2026-Q3&quot;&#xa;pendapatanKotor = 10000000&#xa;jumlahRoyalti = 5000000&#xa;statusValidasi = &quot;Valid&quot;&#xa;statusPerhitungan = &quot;Tersimpan&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-13">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-12" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="106.93999999999998" width="237.244" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="pay1 : Payout" plantUmlId="obj_12" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="pay1 : Payout" id="iJabsQXBWGm_Jpi4Hl-Z-14">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="94.44999999999999" width="245.6861999999999" x="264.8582" y="786.7799999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 1&#xa;tanggalPencairan = &quot;2026-10-15&quot;&#xa;jumlah = 5000000&#xa;status = &quot;Dicatat&quot;" plantUmlId="oattr_13" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 1&#xa;tanggalPencairan = &quot;2026-10-15&quot;&#xa;jumlah = 5000000&#xa;status = &quot;Dicatat&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-15">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-14" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="73.96" width="245.6861999999999" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="inv1 : Invoice" plantUmlId="obj_14" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="inv1 : Invoice" id="iJabsQXBWGm_Jpi4Hl-Z-16">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="94.44999999999999" width="236.4167999999999" x="269.49289999999996" y="959.2299999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 1&#xa;nomorInvoice = &quot;INV-2026-001&quot;&#xa;tanggalTerbit = &quot;2026-10-15&quot;&#xa;total = 5000000" plantUmlId="oattr_15" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 1&#xa;nomorInvoice = &quot;INV-2026-001&quot;&#xa;tanggalTerbit = &quot;2026-10-15&quot;&#xa;total = 5000000" id="iJabsQXBWGm_Jpi4Hl-Z-17">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-16" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="73.96" width="236.4167999999999" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="log1 : AuditLog" plantUmlId="obj_16" plantUmlBaseStyle="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" plantUmlBaseValue="log1 : AuditLog" id="iJabsQXBWGm_Jpi4Hl-Z-18">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="swimlane;collapsible=0;startSize=20.49;rounded=0;whiteSpace=wrap;fontStyle=0;fontSize=14;align=center;fillColor=#F1F1F1;swimlaneFillColor=#F1F1F1;strokeColor=#181818;" vertex="1">
+            <mxGeometry height="77.96" width="198.03320000000002" x="547.3693999999998" y="236.45" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="id = 1&#xa;aksi = &quot;Menghitung royalti&quot;&#xa;waktu = &quot;2026-10-15&quot;" plantUmlId="oattr_17" plantUmlBaseStyle="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" plantUmlBaseValue="id = 1&#xa;aksi = &quot;Menghitung royalti&quot;&#xa;waktu = &quot;2026-10-15&quot;" id="iJabsQXBWGm_Jpi4Hl-Z-19">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-18" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingTop=-3;whiteSpace=wrap;fontSize=14;fillColor=none;strokeColor=none;" vertex="1">
+            <mxGeometry height="57.47" width="198.03320000000002" y="20.49" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="mencatat" plantUmlId="l_18" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="mencatat" id="iJabsQXBWGm_Jpi4Hl-Z-20">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-2" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-18">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="memiliki" plantUmlId="l_19" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="memiliki" id="iJabsQXBWGm_Jpi4Hl-Z-21">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-4" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;verticalAlign=bottom;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-6">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="terikat" plantUmlId="l_20" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="terikat" id="iJabsQXBWGm_Jpi4Hl-Z-22">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-4" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-8">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="mencakup" plantUmlId="l_21" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="mencakup" id="iJabsQXBWGm_Jpi4Hl-Z-23">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-8" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-10">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="dasar perhitungan" plantUmlId="l_22" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="dasar perhitungan" id="iJabsQXBWGm_Jpi4Hl-Z-24">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-10" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-12">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="dicairkan melalui" plantUmlId="l_23" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="dicairkan melalui" id="iJabsQXBWGm_Jpi4Hl-Z-25">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-12" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-14">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="didokumentasikan" plantUmlId="l_24" plantUmlBaseStyle="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="didokumentasikan" id="iJabsQXBWGm_Jpi4Hl-Z-26">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-14" style="endArrow=none;strokeColor=#181818;fontColor=#000000;fontSize=13;html=1;rounded=0;labelPosition=right;align=left;curved=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-16">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Contoh perhitungan:&#xa;Rp10.000.000 x 50%&#xa;= Rp5.000.000" plantUmlId="note_25" plantUmlBaseStyle="shape=note;size=14;fillColor=#FEFFDD;strokeColor=#181818;fontSize=13;whiteSpace=wrap;align=left;spacingLeft=4;" plantUmlBaseValue="Contoh perhitungan:&#xa;Rp10.000.000 x 50%&#xa;= Rp5.000.000" id="iJabsQXBWGm_Jpi4Hl-Z-27">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="shape=note;size=14;fillColor=#FEFFDD;strokeColor=#181818;fontSize=13;whiteSpace=wrap;align=left;spacingLeft=4;" vertex="1">
+            <mxGeometry height="55.93" width="153" x="311" y="727" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="noteln_26" plantUmlBaseStyle="endArrow=none;dashed=1;html=1;strokeColor=#181818;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="iJabsQXBWGm_Jpi4Hl-Z-28">
+          <mxCell edge="1" parent="iJabsQXBWGm_Jpi4Hl-Z-1" source="iJabsQXBWGm_Jpi4Hl-Z-27" style="endArrow=none;dashed=1;html=1;strokeColor=#181818;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="iJabsQXBWGm_Jpi4Hl-Z-12">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Object Diagram - Royalty App" plantUmlId="title_0" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;whiteSpace=wrap;" plantUmlBaseValue="Object Diagram - Royalty App" id="iJabsQXBWGm_Jpi4Hl-Z-29">
+          <mxCell parent="iJabsQXBWGm_Jpi4Hl-Z-1" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;whiteSpace=wrap;" vertex="1">
+            <mxGeometry height="24" width="228" x="273.70129999999995" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

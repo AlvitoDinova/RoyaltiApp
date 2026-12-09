@@ -1,0 +1,713 @@
+<mxfile host="app.diagrams.net" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36">
+  <diagram id="13e1069c-82ec-6db2-03f1-153e76fe0fe0" name="Page-1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" plantUmlData="{&#xa;  &quot;data&quot;: &quot;\n@startuml\ntitle Sequence Diagram - Royalty App\nleft to right direction\nskinparam shadowing false\nskinparam responseMessageBelowArrow true\nskinparam linetype ortho\n\nactor \&quot;Administrator\&quot; as Admin\nactor \&quot;Composer\&quot; as Composer\nboundary \&quot;Web Interface\&quot; as UI\ncontrol \&quot;Auth Service\&quot; as Auth\ncontrol \&quot;Royalty Service\&quot; as Royalty\ndatabase \&quot;Database\&quot; as DB\ncontrol \&quot;Report Service\&quot; as Report\n\nAdmin -&gt; UI : Masukkan username dan password\nUI -&gt; Auth : Validasi kredensial\nAuth -&gt; DB : Periksa akun\nDB --&gt; Auth : Hasil pemeriksaan\nAuth --&gt; UI : Status login\n\nalt Login gagal\n  UI --&gt; Admin : Tampilkan pesan kesalahan\nelse Login berhasil sebagai Administrator\n  UI --&gt; Admin : Tampilkan dashboard\n\n  Admin -&gt; UI : Kelola data Composer / Contract / Asset\n  UI -&gt; DB : Simpan atau perbarui data master\n  DB --&gt; UI : Konfirmasi penyimpanan\n  UI --&gt; Admin : Tampilkan hasil\n\n  Admin -&gt; UI : Input data royalti\n  UI -&gt; Royalty : Proses data royalti\n  Royalty -&gt; DB : Ambil Contract dan Asset\n  DB --&gt; Royalty : Data Contract dan Asset\n  Royalty -&gt; Royalty : Validasi Contract dan Asset\n\n  alt Data tidak valid\n    Royalty --&gt; UI : Informasi kesalahan validasi\n    UI --&gt; Admin : Minta perbaikan data\n  else Data valid\n    Royalty -&gt; Royalty : Hitung royalti\n    Royalty -&gt; DB : Simpan hasil perhitungan\n    DB --&gt; Royalty : Konfirmasi penyimpanan\n    Royalty --&gt; UI : Hasil perhitungan\n\n    Admin -&gt; UI : Buat invoice\n    UI -&gt; Report : Siapkan invoice\n    Report -&gt; DB : Ambil data transaksi royalti\n    DB --&gt; Report : Data transaksi\n    Report --&gt; UI : Invoice tersedia\n    UI --&gt; Admin : Tampilkan invoice\n\n    Admin -&gt; UI : Cetak laporan\n    UI -&gt; Report : Siapkan laporan\n    Report -&gt; DB : Ambil data royalti\n    DB --&gt; Report : Data laporan\n    Report --&gt; UI : Laporan tersedia\n    UI --&gt; Admin : Cetak laporan\n  end\n\nelse Login berhasil sebagai Composer\n  Composer -&gt; UI : Minta unduh laporan\n  UI -&gt; Report : Minta laporan pendapatan Composer\n  Report -&gt; DB : Ambil laporan sesuai akun Composer\n  DB --&gt; Report : Data laporan\n  Report -&gt; Report : Periksa kepemilikan laporan\n\n  alt Laporan milik Composer\n    Report --&gt; UI : Laporan diizinkan\n    UI --&gt; Composer : Unduh laporan\n  else Bukan milik Composer\n    Report --&gt; UI : Akses ditolak\n    UI --&gt; Composer : Tampilkan pesan akses ditolak\n  end\nend\n\n@enduml\n&quot;,&#xa;  &quot;config&quot;: null&#xa;}" id="TwSMRxJpb_mFOiCoL1jD-87">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="pl_0" plantUmlBaseStyle="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=57;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-88">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=57;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="1739.6999999999998" width="93.72059999999998" x="184" y="149" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Administrator" plantUmlId="p_70" plantUmlBaseStyle="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Administrator" id="TwSMRxJpb_mFOiCoL1jD-89">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-88" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="38" width="24" x="34.86029999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Administrator" plantUmlId="pf_71" plantUmlBaseStyle="shape=umlActor;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Administrator" id="TwSMRxJpb_mFOiCoL1jD-90">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-88" style="shape=umlActor;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="38" width="24" x="34.86029999999999" y="1701.6999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="pl_1" plantUmlBaseStyle="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=57;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-91">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=57;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="1739.6999999999998" width="69.4325" x="287.7206" y="149" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Composer" plantUmlId="p_72" plantUmlBaseStyle="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Composer" id="TwSMRxJpb_mFOiCoL1jD-92">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-91" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="38" width="24" x="22.716250000000002" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Composer" plantUmlId="pf_73" plantUmlBaseStyle="shape=umlActor;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Composer" id="TwSMRxJpb_mFOiCoL1jD-93">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-91" style="shape=umlActor;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="38" width="24" x="22.716250000000002" y="1701.6999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="pl_2" plantUmlBaseStyle="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-94">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="1719.6999999999998" width="92.3535" x="495.57425714285716" y="159" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Web Interface" plantUmlId="p_74" plantUmlBaseStyle="shape=umlBoundary;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Web Interface" id="TwSMRxJpb_mFOiCoL1jD-95">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-94" style="shape=umlBoundary;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="38" x="27.17674999999997" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Web Interface" plantUmlId="pf_75" plantUmlBaseStyle="shape=umlBoundary;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Web Interface" id="TwSMRxJpb_mFOiCoL1jD-96">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-94" style="shape=umlBoundary;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="38" x="27.17674999999997" y="1691.6999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="pl_3" plantUmlBaseStyle="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-97">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="1719.6999999999998" width="84.0342" x="642.7621142857142" y="159" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Auth Service" plantUmlId="p_76" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Auth Service" id="TwSMRxJpb_mFOiCoL1jD-98">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-97" style="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="28.017100000000028" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Auth Service" plantUmlId="pf_77" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Auth Service" id="TwSMRxJpb_mFOiCoL1jD-99">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-97" style="ellipse;shape=umlControl;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="28.017100000000028" y="1691.6999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="pl_4" plantUmlBaseStyle="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-100">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="1719.6999999999998" width="100.85719999999999" x="736.7963142857143" y="159" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Royalty Service" plantUmlId="p_78" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Royalty Service" id="TwSMRxJpb_mFOiCoL1jD-101">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-100" style="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="36.42859999999996" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Royalty Service" plantUmlId="pf_79" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Royalty Service" id="TwSMRxJpb_mFOiCoL1jD-102">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-100" style="ellipse;shape=umlControl;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="36.42859999999996" y="1691.6999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="pl_5" plantUmlBaseStyle="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=53;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-103">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=53;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="1731.6999999999998" width="62.6648" x="983.859557142857" y="153" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Database" plantUmlId="p_80" plantUmlBaseStyle="shape=cylinder3;size=6;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Database" id="TwSMRxJpb_mFOiCoL1jD-104">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-103" style="shape=cylinder3;size=6;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="34" width="36" x="13.332400000000007" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Database" plantUmlId="pf_81" plantUmlBaseStyle="shape=cylinder3;size=6;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Database" id="TwSMRxJpb_mFOiCoL1jD-105">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-103" style="shape=cylinder3;size=6;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="34" width="36" x="13.332400000000007" y="1697.6999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="pl_6" plantUmlBaseStyle="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-106">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=none;size=47;lifelineMirror=1;dashPattern=5 5;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;sequenceEdgeStyle&quot;,&quot;libavoidRouting&quot;:0,&quot;curved&quot;:0,&quot;rounded&quot;:0};fillColor=none;strokeColor=#181818;strokeWidth=0.5;" vertex="1">
+            <mxGeometry height="1719.6999999999998" width="96.78989999999999" x="1227.6122714285716" y="159" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Report Service" plantUmlId="p_82" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Report Service" id="TwSMRxJpb_mFOiCoL1jD-107">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-106" style="ellipse;shape=umlControl;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="34.39494999999988" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Report Service" plantUmlId="pf_83" plantUmlBaseStyle="ellipse;shape=umlControl;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" plantUmlBaseValue="Report Service" id="TwSMRxJpb_mFOiCoL1jD-108">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-106" style="ellipse;shape=umlControl;verticalLabelPosition=top;verticalAlign=bottom;fillColor=#E2E2F0;strokeColor=#181818;fontColor=#000000;fontSize=14;html=1;shadow=0;part=1;" vertex="1">
+            <mxGeometry height="28" width="28" x="34.39494999999988" y="1691.6999999999998" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpframe_7" plantUmlBaseStyle="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;shadow=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-109">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;shadow=0;" vertex="1">
+            <mxGeometry height="1431.6999999999998" width="1296.3352071428571" x="180" y="384" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="alt" plantUmlId="grptab_8" plantUmlBaseStyle="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;shadow=0;" plantUmlBaseValue="alt" id="TwSMRxJpb_mFOiCoL1jD-110">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;shadow=0;" vertex="1">
+            <mxGeometry height="19.7" width="62.138642857142855" x="180" y="384" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Login gagal]" plantUmlId="grpcond_9" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Login gagal]" id="TwSMRxJpb_mFOiCoL1jD-111">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="82.28237142857144" x="252.13864285714286" y="387" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpelse_10" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.037;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-112">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-109" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.037;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="180" y="436.5" as="sourcePoint" />
+              <mxPoint x="1476.3352071428571" y="436.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Login berhasil sebagai Administrator]" plantUmlId="grpelselbl_11" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Login berhasil sebagai Administrator]" id="TwSMRxJpb_mFOiCoL1jD-113">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="227.09242142857138" x="185" y="438.5" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpelse_12" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.738;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-114">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-109" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.738;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="180" y="1440.6" as="sourcePoint" />
+              <mxPoint x="1476.3352071428571" y="1440.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Login berhasil sebagai Composer]" plantUmlId="grpelselbl_13" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Login berhasil sebagai Composer]" id="TwSMRxJpb_mFOiCoL1jD-115">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="205.53823571428566" x="185" y="1442.6" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpframe_14" plantUmlBaseStyle="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;shadow=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-116">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;shadow=0;" vertex="1">
+            <mxGeometry height="632.8" width="1154.4021714285714" x="180" y="799.8" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="alt" plantUmlId="grptab_15" plantUmlBaseStyle="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;shadow=0;" plantUmlBaseValue="alt" id="TwSMRxJpb_mFOiCoL1jD-117">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;shadow=0;" vertex="1">
+            <mxGeometry height="19.7" width="62.138642857142855" x="180" y="799.8" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Data tidak valid]" plantUmlId="grpcond_16" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Data tidak valid]" id="TwSMRxJpb_mFOiCoL1jD-118">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="105.70577142857142" x="252.13864285714286" y="802.8" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpelse_17" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.134;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-119">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-116" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.134;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="180" y="884.3" as="sourcePoint" />
+              <mxPoint x="1334.4021714285714" y="884.3" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Data valid]" plantUmlId="grpelselbl_18" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Data valid]" id="TwSMRxJpb_mFOiCoL1jD-120">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="73.32876428571427" x="185" y="886.3" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpframe_19" plantUmlBaseStyle="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;shadow=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-121">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="rounded=0;fillColor=none;strokeColor=#000000;strokeWidth=1.5;shadow=0;" vertex="1">
+            <mxGeometry height="164.79999999999995" width="1056.6815714285713" x="277.7206" y="1643.8999999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="alt" plantUmlId="grptab_20" plantUmlBaseStyle="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;shadow=0;" plantUmlBaseValue="alt" id="TwSMRxJpb_mFOiCoL1jD-122">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="rounded=0;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=13;fontStyle=1;align=left;spacingLeft=10;verticalAlign=middle;html=1;shadow=0;" vertex="1">
+            <mxGeometry height="19.7" width="62.138642857142855" x="277.7206" y="1643.8999999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Laporan milik Composer]" plantUmlId="grpcond_21" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Laporan milik Composer]" id="TwSMRxJpb_mFOiCoL1jD-123">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="155.1412642857143" x="349.8592428571428" y="1646.8999999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="grpelse_22" plantUmlBaseStyle="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.513;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-124">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-121" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=2 2;exitX=0;exitY=0.513;exitDx=0;exitDy=0;curved=0;rounded=0;endSize=6;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint x="277.7206" y="1728.3999999999999" as="sourcePoint" />
+              <mxPoint x="1334.4021714285714" y="1728.3999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="[Bukan milik Composer]" plantUmlId="grpelselbl_23" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" plantUmlBaseValue="[Bukan milik Composer]" id="TwSMRxJpb_mFOiCoL1jD-125">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="15" width="144.07675714285713" x="282.7206" y="1730.3999999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Masukkan username dan password" plantUmlId="msg_24" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Masukkan username dan password" id="TwSMRxJpb_mFOiCoL1jD-126">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-88" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="-0.243" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="241" />
+              </Array>
+              <mxPoint x="230.8603" y="241" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="241" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Validasi kredensial" plantUmlId="msg_25" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Validasi kredensial" id="TwSMRxJpb_mFOiCoL1jD-127">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-97">
+            <mxGeometry relative="1" x="-0.077" as="geometry">
+              <Array as="points">
+                <mxPoint x="613" y="273" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="273" as="sourcePoint" />
+              <mxPoint x="684.7792142857143" y="273" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Periksa akun" plantUmlId="msg_26" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Periksa akun" id="TwSMRxJpb_mFOiCoL1jD-128">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-97" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-103">
+            <mxGeometry relative="1" x="-0.716" as="geometry">
+              <Array as="points">
+                <mxPoint x="850" y="305" />
+              </Array>
+              <mxPoint x="684.7792142857143" y="305" as="sourcePoint" />
+              <mxPoint x="1015.1919571428571" y="305" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hasil pemeriksaan" plantUmlId="msg_27" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Hasil pemeriksaan" id="TwSMRxJpb_mFOiCoL1jD-129">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-103" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-97">
+            <mxGeometry relative="1" x="0.547" as="geometry">
+              <Array as="points">
+                <mxPoint x="850" y="337" />
+              </Array>
+              <mxPoint x="1015.1919571428571" y="337" as="sourcePoint" />
+              <mxPoint x="684.7792142857143" y="337" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Status login" plantUmlId="msg_28" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Status login" id="TwSMRxJpb_mFOiCoL1jD-130">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-97" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.242" as="geometry">
+              <Array as="points">
+                <mxPoint x="613" y="369" />
+              </Array>
+              <mxPoint x="684.7792142857143" y="369" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="369" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Tampilkan pesan kesalahan" plantUmlId="msg_29" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Tampilkan pesan kesalahan" id="TwSMRxJpb_mFOiCoL1jD-131">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-88">
+            <mxGeometry relative="1" x="0.329" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="427.5" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="427.5" as="sourcePoint" />
+              <mxPoint x="230.8603" y="427.5" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Tampilkan dashboard" plantUmlId="msg_30" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Tampilkan dashboard" id="TwSMRxJpb_mFOiCoL1jD-132">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-88">
+            <mxGeometry relative="1" x="0.45" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="476.8" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="476.8" as="sourcePoint" />
+              <mxPoint x="230.8603" y="476.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Kelola data Composer / Contract / Asset" plantUmlId="msg_31" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Kelola data Composer / Contract / Asset" id="TwSMRxJpb_mFOiCoL1jD-133">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-88" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="-0.129" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="508.8" />
+              </Array>
+              <mxPoint x="230.8603" y="508.8" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="508.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Simpan atau perbarui data master" plantUmlId="msg_32" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Simpan atau perbarui data master" id="TwSMRxJpb_mFOiCoL1jD-134">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-103">
+            <mxGeometry relative="1" x="-0.518" as="geometry">
+              <Array as="points">
+                <mxPoint x="778" y="540.8" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="540.8" as="sourcePoint" />
+              <mxPoint x="1015.1919571428571" y="540.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Konfirmasi penyimpanan" plantUmlId="msg_33" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Konfirmasi penyimpanan" id="TwSMRxJpb_mFOiCoL1jD-135">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-103" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.596" as="geometry">
+              <Array as="points">
+                <mxPoint x="778" y="572.8" />
+              </Array>
+              <mxPoint x="1015.1919571428571" y="572.8" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="572.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Tampilkan hasil" plantUmlId="msg_34" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Tampilkan hasil" id="TwSMRxJpb_mFOiCoL1jD-136">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-88">
+            <mxGeometry relative="1" x="0.57" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="604.8" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="604.8" as="sourcePoint" />
+              <mxPoint x="230.8603" y="604.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Input data royalti" plantUmlId="msg_35" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Input data royalti" id="TwSMRxJpb_mFOiCoL1jD-137">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-88" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="-0.607" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="636.8" />
+              </Array>
+              <mxPoint x="230.8603" y="636.8" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="636.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Proses data royalti" plantUmlId="msg_36" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Proses data royalti" id="TwSMRxJpb_mFOiCoL1jD-138">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-100">
+            <mxGeometry relative="1" x="-0.469" as="geometry">
+              <Array as="points">
+                <mxPoint x="664" y="668.8" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="668.8" as="sourcePoint" />
+              <mxPoint x="787.2249142857142" y="668.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ambil Contract dan Asset" plantUmlId="msg_37" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Ambil Contract dan Asset" id="TwSMRxJpb_mFOiCoL1jD-139">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-100" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-103">
+            <mxGeometry relative="1" x="-0.233" as="geometry">
+              <Array as="points">
+                <mxPoint x="901" y="700.8" />
+              </Array>
+              <mxPoint x="787.2249142857142" y="700.8" as="sourcePoint" />
+              <mxPoint x="1015.1919571428571" y="700.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Data Contract dan Asset" plantUmlId="msg_38" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Data Contract dan Asset" id="TwSMRxJpb_mFOiCoL1jD-140">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-103" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-100">
+            <mxGeometry relative="1" x="0.18" as="geometry">
+              <Array as="points">
+                <mxPoint x="901" y="732.8" />
+              </Array>
+              <mxPoint x="1015.1919571428571" y="732.8" as="sourcePoint" />
+              <mxPoint x="787.2249142857142" y="732.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="msg_39" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-141">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-100" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-100">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="825.2249142857142" y="764.8" />
+                <mxPoint x="825.2249142857142" y="784.8" />
+              </Array>
+              <mxPoint x="787.2249142857142" y="764.8" as="sourcePoint" />
+              <mxPoint x="790.2249142857142" y="784.8" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Validasi Contract dan Asset" plantUmlId="msglbl_40" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" plantUmlBaseValue="Validasi Contract dan Asset" id="TwSMRxJpb_mFOiCoL1jD-142">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="18" width="178.96704285714284" x="794.2249142857142" y="744.8" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Informasi kesalahan validasi" plantUmlId="msg_41" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Informasi kesalahan validasi" id="TwSMRxJpb_mFOiCoL1jD-143">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-100" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.137" as="geometry">
+              <Array as="points">
+                <mxPoint x="664" y="843.3" />
+              </Array>
+              <mxPoint x="787.2249142857142" y="843.3" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="843.3" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Minta perbaikan data" plantUmlId="msg_42" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Minta perbaikan data" id="TwSMRxJpb_mFOiCoL1jD-144">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-88">
+            <mxGeometry relative="1" x="0.462" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="875.3" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="875.3" as="sourcePoint" />
+              <mxPoint x="230.8603" y="875.3" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="msg_43" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-145">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-100" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-100">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="825.2249142857142" y="924.5999999999999" />
+                <mxPoint x="825.2249142857142" y="944.5999999999999" />
+              </Array>
+              <mxPoint x="787.2249142857142" y="924.5999999999999" as="sourcePoint" />
+              <mxPoint x="790.2249142857142" y="944.5999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hitung royalti" plantUmlId="msglbl_44" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" plantUmlBaseValue="Hitung royalti" id="TwSMRxJpb_mFOiCoL1jD-146">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="18" width="92.18210714285713" x="794.2249142857142" y="904.5999999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Simpan hasil perhitungan" plantUmlId="msg_45" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Simpan hasil perhitungan" id="TwSMRxJpb_mFOiCoL1jD-147">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-100" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-103">
+            <mxGeometry relative="1" x="-0.233" as="geometry">
+              <Array as="points">
+                <mxPoint x="901" y="976.5999999999999" />
+              </Array>
+              <mxPoint x="787.2249142857142" y="976.5999999999999" as="sourcePoint" />
+              <mxPoint x="1015.1919571428571" y="976.5999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Konfirmasi penyimpanan" plantUmlId="msg_46" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Konfirmasi penyimpanan" id="TwSMRxJpb_mFOiCoL1jD-148">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-103" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-100">
+            <mxGeometry relative="1" x="0.162" as="geometry">
+              <Array as="points">
+                <mxPoint x="901" y="1008.5999999999999" />
+              </Array>
+              <mxPoint x="1015.1919571428571" y="1008.5999999999999" as="sourcePoint" />
+              <mxPoint x="787.2249142857142" y="1008.5999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Hasil perhitungan" plantUmlId="msg_47" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Hasil perhitungan" id="TwSMRxJpb_mFOiCoL1jD-149">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-100" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.406" as="geometry">
+              <Array as="points">
+                <mxPoint x="664" y="1040.6" />
+              </Array>
+              <mxPoint x="787.2249142857142" y="1040.6" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1040.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Buat invoice" plantUmlId="msg_48" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Buat invoice" id="TwSMRxJpb_mFOiCoL1jD-150">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-88" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="-0.711" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="1072.6" />
+              </Array>
+              <mxPoint x="230.8603" y="1072.6" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1072.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Siapkan invoice" plantUmlId="msg_49" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Siapkan invoice" id="TwSMRxJpb_mFOiCoL1jD-151">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-106">
+            <mxGeometry relative="1" x="-0.848" as="geometry">
+              <Array as="points">
+                <mxPoint x="909" y="1104.6" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="1104.6" as="sourcePoint" />
+              <mxPoint x="1276.0072214285715" y="1104.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ambil data transaksi royalti" plantUmlId="msg_50" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Ambil data transaksi royalti" id="TwSMRxJpb_mFOiCoL1jD-152">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-103">
+            <mxGeometry relative="1" x="0.205" as="geometry">
+              <Array as="points">
+                <mxPoint x="1146" y="1136.6" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1136.6" as="sourcePoint" />
+              <mxPoint x="1015.1919571428571" y="1136.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Data transaksi" plantUmlId="msg_51" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Data transaksi" id="TwSMRxJpb_mFOiCoL1jD-153">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-103" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-106">
+            <mxGeometry relative="1" x="-0.6" as="geometry">
+              <Array as="points">
+                <mxPoint x="1146" y="1168.6" />
+              </Array>
+              <mxPoint x="1015.1919571428571" y="1168.6" as="sourcePoint" />
+              <mxPoint x="1276.0072214285715" y="1168.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Invoice tersedia" plantUmlId="msg_52" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Invoice tersedia" id="TwSMRxJpb_mFOiCoL1jD-154">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.819" as="geometry">
+              <Array as="points">
+                <mxPoint x="909" y="1200.6" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1200.6" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1200.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Tampilkan invoice" plantUmlId="msg_53" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Tampilkan invoice" id="TwSMRxJpb_mFOiCoL1jD-155">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-88">
+            <mxGeometry relative="1" x="0.523" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="1232.6" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="1232.6" as="sourcePoint" />
+              <mxPoint x="230.8603" y="1232.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Cetak laporan" plantUmlId="msg_54" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Cetak laporan" id="TwSMRxJpb_mFOiCoL1jD-156">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-88" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="-0.673" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="1264.6" />
+              </Array>
+              <mxPoint x="230.8603" y="1264.6" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1264.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Siapkan laporan" plantUmlId="msg_55" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Siapkan laporan" id="TwSMRxJpb_mFOiCoL1jD-157">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-106">
+            <mxGeometry relative="1" x="-0.844" as="geometry">
+              <Array as="points">
+                <mxPoint x="909" y="1296.6" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="1296.6" as="sourcePoint" />
+              <mxPoint x="1276.0072214285715" y="1296.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ambil data royalti" plantUmlId="msg_56" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Ambil data royalti" id="TwSMRxJpb_mFOiCoL1jD-158">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-103">
+            <mxGeometry relative="1" x="0.44" as="geometry">
+              <Array as="points">
+                <mxPoint x="1146" y="1328.6" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1328.6" as="sourcePoint" />
+              <mxPoint x="1015.1919571428571" y="1328.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Data laporan" plantUmlId="msg_57" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Data laporan" id="TwSMRxJpb_mFOiCoL1jD-159">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-103" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-106">
+            <mxGeometry relative="1" x="-0.637" as="geometry">
+              <Array as="points">
+                <mxPoint x="1146" y="1360.6" />
+              </Array>
+              <mxPoint x="1015.1919571428571" y="1360.6" as="sourcePoint" />
+              <mxPoint x="1276.0072214285715" y="1360.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Laporan tersedia" plantUmlId="msg_58" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Laporan tersedia" id="TwSMRxJpb_mFOiCoL1jD-160">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.81" as="geometry">
+              <Array as="points">
+                <mxPoint x="909" y="1392.6" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1392.6" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1392.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Cetak laporan" plantUmlId="msg_59" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Cetak laporan" id="TwSMRxJpb_mFOiCoL1jD-161">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-88">
+            <mxGeometry relative="1" x="0.609" as="geometry">
+              <Array as="points">
+                <mxPoint x="386" y="1424.6" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="1424.6" as="sourcePoint" />
+              <mxPoint x="230.8603" y="1424.6" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Minta unduh laporan" plantUmlId="msg_60" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Minta unduh laporan" id="TwSMRxJpb_mFOiCoL1jD-162">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-91" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="-0.337" as="geometry">
+              <Array as="points">
+                <mxPoint x="432" y="1480.8999999999999" />
+              </Array>
+              <mxPoint x="322.43685" y="1480.8999999999999" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1480.8999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Minta laporan pendapatan Composer" plantUmlId="msg_61" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Minta laporan pendapatan Composer" id="TwSMRxJpb_mFOiCoL1jD-163">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-106">
+            <mxGeometry relative="1" x="-0.662" as="geometry">
+              <Array as="points">
+                <mxPoint x="909" y="1512.8999999999999" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="1512.8999999999999" as="sourcePoint" />
+              <mxPoint x="1276.0072214285715" y="1512.8999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Ambil laporan sesuai akun Composer" plantUmlId="msg_62" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Ambil laporan sesuai akun Composer" id="TwSMRxJpb_mFOiCoL1jD-164">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-103">
+            <mxGeometry relative="1" x="-0.035" as="geometry">
+              <Array as="points">
+                <mxPoint x="1146" y="1544.8999999999999" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1544.8999999999999" as="sourcePoint" />
+              <mxPoint x="1015.1919571428571" y="1544.8999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Data laporan" plantUmlId="msg_63" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Data laporan" id="TwSMRxJpb_mFOiCoL1jD-165">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-103" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-106">
+            <mxGeometry relative="1" x="-0.637" as="geometry">
+              <Array as="points">
+                <mxPoint x="1146" y="1576.8999999999999" />
+              </Array>
+              <mxPoint x="1015.1919571428571" y="1576.8999999999999" as="sourcePoint" />
+              <mxPoint x="1276.0072214285715" y="1576.8999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="" plantUmlId="msg_64" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="" id="TwSMRxJpb_mFOiCoL1jD-166">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontSize=11;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-106">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1314.0072214285715" y="1608.8999999999999" />
+                <mxPoint x="1314.0072214285715" y="1628.8999999999999" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1608.8999999999999" as="sourcePoint" />
+              <mxPoint x="1279.0072214285715" y="1628.8999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Periksa kepemilikan laporan" plantUmlId="msglbl_65" plantUmlBaseStyle="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" plantUmlBaseValue="Periksa kepemilikan laporan" id="TwSMRxJpb_mFOiCoL1jD-167">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fontColor=#000000;fontSize=13;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="18" width="183.3279857142857" x="1283.0072214285715" y="1588.8999999999999" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Laporan diizinkan" plantUmlId="msg_66" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Laporan diizinkan" id="TwSMRxJpb_mFOiCoL1jD-168">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.8" as="geometry">
+              <Array as="points">
+                <mxPoint x="909" y="1687.3999999999999" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1687.3999999999999" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1687.3999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Unduh laporan" plantUmlId="msg_67" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Unduh laporan" id="TwSMRxJpb_mFOiCoL1jD-169">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-91">
+            <mxGeometry relative="1" x="0.42" as="geometry">
+              <Array as="points">
+                <mxPoint x="432" y="1719.3999999999999" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="1719.3999999999999" as="sourcePoint" />
+              <mxPoint x="322.43685" y="1719.3999999999999" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Akses ditolak" plantUmlId="msg_68" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Akses ditolak" id="TwSMRxJpb_mFOiCoL1jD-170">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-106" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-94">
+            <mxGeometry relative="1" x="0.839" as="geometry">
+              <Array as="points">
+                <mxPoint x="909" y="1768.6999999999998" />
+              </Array>
+              <mxPoint x="1276.0072214285715" y="1768.6999999999998" as="sourcePoint" />
+              <mxPoint x="541.7510071428571" y="1768.6999999999998" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Tampilkan pesan akses ditolak" plantUmlId="msg_69" plantUmlBaseStyle="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="Tampilkan pesan akses ditolak" id="TwSMRxJpb_mFOiCoL1jD-171">
+          <mxCell edge="1" parent="TwSMRxJpb_mFOiCoL1jD-87" source="TwSMRxJpb_mFOiCoL1jD-94" style="endArrow=classic;endFill=1;endSize=9;html=1;edgeStyle=sequenceEdgeStyle;libavoidRouting=0;curved=0;rounded=0;strokeColor=#181818;strokeWidth=1;fontColor=#000000;fontSize=13;verticalAlign=bottom;labelBackgroundColor=none;dashed=1;dashPattern=2 2;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" target="TwSMRxJpb_mFOiCoL1jD-91">
+            <mxGeometry relative="1" x="-0.041" as="geometry">
+              <Array as="points">
+                <mxPoint x="432" y="1800.6999999999998" />
+              </Array>
+              <mxPoint x="541.7510071428571" y="1800.6999999999998" as="sourcePoint" />
+              <mxPoint x="322.43685" y="1800.6999999999998" as="targetPoint" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Sequence Diagram - Royalty App" plantUmlId="title_84" plantUmlBaseStyle="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" plantUmlBaseValue="Sequence Diagram - Royalty App" id="TwSMRxJpb_mFOiCoL1jD-172">
+          <mxCell parent="TwSMRxJpb_mFOiCoL1jD-87" style="text;html=1;fillColor=none;strokeColor=none;fontSize=14;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" vertex="1">
+            <mxGeometry height="24" width="248.65659999999997" x="721.8393035714286" y="110" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
